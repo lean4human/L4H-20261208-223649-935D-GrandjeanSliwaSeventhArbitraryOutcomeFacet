@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-223649-935D-GrandjeanSliwaSeventhArbitraryOutcomeFacet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $K\\ge 2$, does the supporting inequality (B1) $I_K(p)\\ge 6(K-1)$ define a facet of the local polytope $L_K$? In other words, does its equality face $F_K$ have affine codimension one in $L_K$?\n\n$$\nF_K=\\{p\\in L_K:I_K(p)=6(K-1)\\},\\qquad\n\\dim_{\\mathrm{aff}}F_K+1=\\dim_{\\mathrm{aff}}L_K.\n$$",
+          "title": "Grandjean et al.’s facet conjecture for the arbitrary-outcome generalization of Śliwa’s seventh Bell inequality",
+          "value": "A facet gives a maximal-dimensional proper face of the set of local correlations. This question asks whether the same symmetric Bell inequality gives such a boundary for every number of outcomes in the three-party, two-setting scenario."
+        },
+        "zh": {
+          "statement": "对每个整数 $K\\ge 2$，支撑不等式 (B1) $I_K(p)\\ge 6(K-1)$ 是否定义局域多胞体 $L_K$ 的一个刻面？也就是说，其取等面 $F_K$ 在 $L_K$ 中的仿射余维是否为一？\n\n$$\nF_K=\\{p\\in L_K:I_K(p)=6(K-1)\\},\\qquad\n\\dim_{\\mathrm{aff}}F_K+1=\\dim_{\\mathrm{aff}}L_K.\n$$",
+          "title": "Grandjean 等人的猜想：Śliwa 第七贝尔不等式的任意结果数推广是否定义刻面",
+          "value": "刻面是局域关联集合中维数最大的真面。这个问题考察在三方各有两个设置的情形中，同一个对称的贝尔不等式能否为任意结果数刻画这样的边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Basile Grandjean",
+          "Yeong-Cherng Liang",
+          "Jean-Daniel Bancal",
+          "Nicolas Brunner",
+          "Nicolas Gisin"
+        ],
+        "locator": "Appendix B, PDF p. 6, facet clause of “We conjecture that both the local bound and the facet-defining property of inequality (B1) hold for general K.” Equation (B1) is on PDF p. 5 and is Eq. (28) in HTML. See §II, Eq. (2) for brackets.",
+        "path": "README.md",
+        "prior_credit": "Grandjean, Liang, Bancal, Brunner, and Gisin proposed (B1) as a generalization of Śliwa’s seventh inequality, reported numerical facet checks for 2 ≤ K ≤ 8, and conjectured the facet property for general K. Their all-zero strategy attains equality for every K. The cited fixed TrureTuring result proves the separate sharp local bound for every K ≥ 2, so these equality sets are supporting faces.",
+        "revision": "c17bc6c2711a4d1c120fc6c1fa50486a01ee00cb",
+        "sha256": "bf7e6028ddf98090b177a73231c265859d64e494fa3ec7976f5e176d380f0982"
+      },
+      "state": "preparing",
+      "target_digest": "921bb8f4c02cb14e417e056f24744d54910a046b70ae189ba88951d36a700360"
+    }
+  }
 }
