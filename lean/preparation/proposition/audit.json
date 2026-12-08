@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K = 2 is the binary scenario discussed in Appendix B.",
+      "clause": "local-polytope",
+      "conclusion": "The affine ambient set for the facet comparison is the full local polytope L_K.",
+      "definitions": "Settings and Outcomes K index the full real conditional table. Strategy K is the product of three maps Fin 2 → Fin K. vertex is the deterministic conditional table. localPolytope is the real convex hull of these tables.",
+      "dependencies": "Section II and footnote 1 specify the scenario and the deterministic-vertex model. Mathlib supplies convexHull.",
+      "hypotheses": "Setting 1 is indexed by 0 and setting 2 by 1. Fin K indexes outcomes 0 through K−1. Each deterministic table has exactly one entry equal to one per settings tuple.",
+      "nonvacuity": "Every K ≥ 2 admits the six-zero strategy and its associated probability table.",
+      "quantifiers": "For fixed K ≥ 2, there are three parties, each with two settings and K outcomes. A strategy independently assigns one outcome for each party and setting.",
+      "scope_and_credit": "This is the tripartite local-correlation model used by Grandjean, Liang, Bancal, Brunner and Gisin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modular arguments, including minus signs and shifts by one, are evaluated before taking residues. This also covers K = 2.",
+      "clause": "appendix-b-functional",
+      "conclusion": "Each seed mixed term has one distinguished party. Its three cyclic images exhaust its orbit under every party permutation. Each of the six mixed terms has coefficient one.",
+      "definitions": "The positive integer modulus gives the least nonnegative residue. Multiplying each residue by its joint probability and summing agrees with Eq. (2) by grouping outcomes with the same residue.",
+      "dependencies": "Section II Eq. (2), Appendix A permutation notation, Appendix B Eq. (B1), and the fixed SliwaSevenArbitraryOutcomeLocalBound.result for the sharp deterministic minimum.",
+      "hypotheses": "The weights at settings (1,1,1) are 2, 2 and 1 for S, −S−1 and −S. At settings (2,2,2) they are 3, 1 and 1 for −T−1, T−1 and T.",
+      "nonvacuity": "The all-zero table has value 6(K−1). Giving only A₁ the output 1 yields 6(K−1)+2K, so the functional is nonconstant on L_K.",
+      "quantifiers": "For each K ≥ 2 and each conditional probability table p, the bracket sums over all joint outcomes at its indicated settings.",
+      "scope_and_credit": "The five authors introduced this arbitrary-outcome functional in Appendix B as a symmetric generalization of inequality 7 in Śliwa’s 2003 binary classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper reports numerical facet checks for 2 ≤ K ≤ 8. The frozen proposition has no finite upper limit on K.",
+      "clause": "facet-for-every-k",
+      "conclusion": "The Lean finrank equality says dim_aff(F_K)+1 = dim_aff(L_K), exactly the relative affine codimension-one condition for this supporting face.",
+      "definitions": "F_K is the subset of L_K where bellValue equals 6(K−1). In the real affine ambient space, vectorSpan is the direction of the affine span.",
+      "dependencies": "Appendix B, arXiv:1204.3829v2 pp. 5–6, plus the supporting lower bound and Mathlib direction_affineSpan.",
+      "hypotheses": "The sharp bound on all vertices extends to L_K by linearity. The all-zero vertex gives attainment. The ambient probability space is finite-dimensional for every K.",
+      "nonvacuity": "F_K contains the all-zero vertex. The A₁-only strategy of output 1 shows that F_K is a proper face.",
+      "quantifiers": "The claim quantifies over every natural K with 2 ≤ K, equivalent to every integer K permitted in the paper.",
+      "scope_and_credit": "This is the facet clause of the 2012 conjecture by the five paper authors. The fixed TrureTuring declaration proves the sharp local-bound clause. Main-text Eq. (1) has its own facet conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45250c341cccb403efb9d3a406131b4c1782402cda7c445c3d34e2e1202e707d",
+  "repository": "lean4human/L4H-20261208-223649-935D-GrandjeanSliwaSeventhArbitraryOutcomeFacet",
+  "reviewer_operation": "site-review-NzGC0qPi-5U7JNkHNkfq9Ibqoto7Dht0qWN6REdaXi8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section II determines the scenario and the residue expectations. Appendix A makes the permutation prescription precise. Eq. (B1) and the page 6 conjecture specify the functional, bound and all-K facet assertion. The local-bound theorem supplies the supporting inequality, while the frozen manuscript and Lean capture the complete facet clause by the corresponding affine dimensions.",
+  "source_digest": "bf7e6028ddf98090b177a73231c265859d64e494fa3ec7976f5e176d380f0982",
+  "target_id": "proposition"
+}

@@ -1,0 +1,91 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Alice, Bob and Charlie each have two measurement settings, numbered $1,2$. Each setting has outcomes $0,\\ldots,K-1$. Let $p(a,b,c\\mid x,y,z)$ be the joint outcome probability table. The local polytope $L_K$ is the convex hull of the deterministic tables, each obtained by assigning an outcome in advance to both settings for each party. Its affine dimension is taken in the full joint probability coordinates.",
+      "id": "local-polytope",
+      "lean_fragment": "abbrev SliwaSeventhFacet.Settings := Fin 2 × Fin 2 × Fin 2\nabbrev SliwaSeventhFacet.Outcomes (K : ℕ) := Fin K × Fin K × Fin K\nabbrev SliwaSeventhFacet.Strategy (K : ℕ) := (Fin 2 → Fin K) × (Fin 2 → Fin K) × (Fin 2 → Fin K)\nabbrev SliwaSeventhFacet.Behavior (K : ℕ) := Settings → Outcomes K → ℝ\n\n/-- The probability table of a deterministic strategy. -/\ndef SliwaSeventhFacet.vertex {K : ℕ} (s : Strategy K) (m : Settings) (o : Outcomes K) : ℝ :=\n  if s.1 m.1 = o.1 ∧ s.2.1 m.2.1 = o.2.1 ∧ s.2.2 m.2.2 = o.2.2 then 1 else 0\n\ndef SliwaSeventhFacet.localPolytope (K : ℕ) : Set (Behavior K) :=\n  convexHull ℝ (Set.range (vertex (K := K)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an outcome expression $X$ at its indicated settings, let $[X]_K$ be its least nonnegative residue and let $E_K(X)=\\langle[X]_K\\rangle_p=\\sum_{j=0}^{K-1}j\\,\\Pr_p(X\\equiv j\\pmod K)$. Set $S=A_1+B_1+C_1$ and $T=A_2+B_2+C_2$. The sum in (B1) runs over the three cyclic permutations of $A,B,C$, including the identity, and accounts for all six mixed-setting terms.\n\n$$\n\\begin{aligned}\nI_K(p)={}&2E_K(S)+2E_K(-S-1)+E_K(-S)\\\\\n &+3E_K(-T-1)+E_K(T-1)+E_K(T)\\\\\n &+\\sum_{\\mathrm{cyc}}\\bigl(E_K(-A_2+B_1+C_1)+E_K(-A_1+B_2+C_2)\\bigr).\n\\end{aligned}\n$$",
+      "id": "appendix-b-functional",
+      "lean_fragment": "noncomputable def SliwaSeventhFacet.bracket {K : ℕ} (p : Behavior K) (m : Settings)\n    (f : ℤ → ℤ → ℤ → ℤ) : ℝ :=\n  ∑ o : Outcomes K, ((f (o.1 : ℤ) (o.2.1 : ℤ) (o.2.2 : ℤ) % (K : ℤ) : ℤ) : ℝ) * p m o\n\n/-- The left-hand side of (B1), with all party permutations included. Paper settings 1 and 2\nare indexed by 0 and 1. -/\nnoncomputable def SliwaSeventhFacet.bellValue {K : ℕ} (p : Behavior K) : ℝ :=\n  2 * bracket p (0, 0, 0) (fun a b c => a + b + c) +\n  2 * bracket p (0, 0, 0) (fun a b c => -a - b - c - 1) +\n  bracket p (0, 0, 0) (fun a b c => -a - b - c) +\n  3 * bracket p (1, 1, 1) (fun a b c => -a - b - c - 1) +\n  bracket p (1, 1, 1) (fun a b c => a + b + c - 1) +\n  bracket p (1, 1, 1) (fun a b c => a + b + c) +\n  bracket p (1, 0, 0) (fun a b c => -a + b + c) +\n  bracket p (0, 1, 0) (fun a b c => a - b + c) +\n  bracket p (0, 0, 1) (fun a b c => a + b - c) +\n  bracket p (0, 1, 1) (fun a b c => -a + b + c) +\n  bracket p (1, 0, 1) (fun a b c => a - b + c) +\n  bracket p (1, 1, 0) (fun a b c => a + b - c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $K\\ge 2$, does the supporting inequality (B1) $I_K(p)\\ge 6(K-1)$ define a facet of the local polytope $L_K$? In other words, does its equality face $F_K$ have affine codimension one in $L_K$?\n\n$$\nF_K=\\{p\\in L_K:I_K(p)=6(K-1)\\},\\qquad\n\\dim_{\\mathrm{aff}}F_K+1=\\dim_{\\mathrm{aff}}L_K.\n$$",
+      "id": "facet-for-every-k",
+      "lean_fragment": "noncomputable def SliwaSeventhFacet.equalityFace (K : ℕ) : Set (Behavior K) :=\n  {p ∈ localPolytope K | bellValue p = 6 * ((K : ℝ) - 1)}\n\n/-- The facet clause of Grandjean et al., Appendix B, for the equality face of (B1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ K : ℕ, 2 ≤ K →\n    Module.finrank ℝ (vectorSpan ℝ (SliwaSeventhFacet.equalityFace K)) + 1 =\n      Module.finrank ℝ (vectorSpan ℝ (SliwaSeventhFacet.localPolytope K))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c17bc6c2711a4d1c120fc6c1fa50486a01ee00cb",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether the supporting face of Appendix B inequality (B1) has affine codimension one for every number K ≥ 2 of outcomes.",
+      "credit": "Basile Grandjean, Yeong-Cherng Liang, Jean-Daniel Bancal, Nicolas Brunner and Nicolas Gisin posed this conjecture in 2012 and reported numerical checks through K = 8. Cezary Śliwa supplied the original binary inequality. The cited TrureTuring theorem proves the all-K sharp local bound.",
+      "motivation": "A facet is a face of maximal dimension among the proper faces of a local-correlation polytope.",
+      "statement": "For every integer $K\\ge 2$, does the supporting inequality (B1) $I_K(p)\\ge 6(K-1)$ define a facet of the local polytope $L_K$? In other words, does its equality face $F_K$ have affine codimension one in $L_K$?\n\n$$\nF_K=\\{p\\in L_K:I_K(p)=6(K-1)\\},\\qquad\n\\dim_{\\mathrm{aff}}F_K+1=\\dim_{\\mathrm{aff}}L_K.\n$$",
+      "title": "Grandjean et al.’s facet conjecture for the arbitrary-outcome generalization of Śliwa’s seventh Bell inequality"
+    },
+    "zh": {
+      "contribution": "此命题问附录 B 的不等式 (B1) 所确定的支撑面，在每个结果数 K ≥ 2 下是否具有仿射余维一。",
+      "credit": "Basile Grandjean、Yeong-Cherng Liang、Jean-Daniel Bancal、Nicolas Brunner 和 Nicolas Gisin 于 2012 年提出此猜想，并报告了 K 至 8 的数值检验。二元情形的不等式来自 Cezary Śliwa。所引 TrureTuring 定理证明所有 K 的精确局域下界。",
+      "motivation": "刻面是局域关联多胞体中维数最大的真面。",
+      "statement": "对每个整数 $K\\ge 2$，支撑不等式 (B1) $I_K(p)\\ge 6(K-1)$ 是否定义局域多胞体 $L_K$ 的一个刻面？也就是说，其取等面 $F_K$ 在 $L_K$ 中的仿射余维是否为一？\n\n$$\nF_K=\\{p\\in L_K:I_K(p)=6(K-1)\\},\\qquad\n\\dim_{\\mathrm{aff}}F_K+1=\\dim_{\\mathrm{aff}}L_K.\n$$",
+      "title": "Grandjean 等人的猜想：Śliwa 第七贝尔不等式的任意结果数推广是否定义刻面"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-223649-935D-GrandjeanSliwaSeventhArbitraryOutcomeFacet",
+  "review_scope": {
+    "boundary_cases": "K = 2 is included. There is no upper bound on K in the Lean target.",
+    "correspondence": {
+      "conclusion": "For every such K the equality face of (B1) has affine dimension one less than L_K.",
+      "correspondence": "The Lean functional includes the six pure and six mixed terms of (B1). The supporting bound is attained and the functional is nonconstant. Mathlib vectorSpan gives the direction of each affine span, so the finrank equality expresses the paper’s facet property.",
+      "definitions": "Section II specifies the local scenario, Eq. (2) defines expected residues, and Appendix A specifies completion by arbitrary party permutations.",
+      "hypotheses": "K ≥ 2, three parties, two settings per party and K outputs per setting. L_K is the convex hull of all local deterministic tables.",
+      "reviewer": "site-review-NzGC0qPi-5U7JNkHNkfq9Ibqoto7Dht0qWN6REdaXi8",
+      "scope": "The facet clause in Appendix B, for (B1) at every K ≥ 2.",
+      "source_statement": "Appendix B, p. 6 of arXiv:1204.3829v2 asks whether the facet-defining property of inequality (B1) holds for general K. The inequality is on p. 5."
+    },
+    "dependencies": "The original arXiv v2 Eq. (2) and Appendices A–B, the sharp local-bound declaration fixed at e1232e1d7d19b06c360ba2a2ced25cdf56be908e, and Mathlib convex and affine geometry.",
+    "domains": "Full real conditional probabilities on Fin 2 cubed settings and Fin K cubed outcomes, with local behaviors generated by deterministic response tables.",
+    "nonvacuity": "The all-zero vertex is in F_K, while the vertex assigning only A₁ the output 1 is outside F_K.",
+    "preparer": "site-publication-c17bc6c2711a4d1c120fc6c1fa50486a01ee00cb",
+    "reviewer": "site-review-NzGC0qPi-5U7JNkHNkfq9Ibqoto7Dht0qWN6REdaXi8",
+    "source_sha256": "bf7e6028ddf98090b177a73231c265859d64e494fa3ec7976f5e176d380f0982",
+    "target_digest": "921bb8f4c02cb14e417e056f24744d54910a046b70ae189ba88951d36a700360"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Basile Grandjean",
+      "Yeong-Cherng Liang",
+      "Jean-Daniel Bancal",
+      "Nicolas Brunner",
+      "Nicolas Gisin"
+    ],
+    "locator": "Appendix B, PDF p. 6, facet clause of “We conjecture that both the local bound and the facet-defining property of inequality (B1) hold for general K.” Equation (B1) is on PDF p. 5 and is Eq. (28) in HTML. See §II, Eq. (2) for brackets.",
+    "path": "README.md",
+    "prior_credit": "Grandjean, Liang, Bancal, Brunner, and Gisin proposed (B1) as a generalization of Śliwa’s seventh inequality, reported numerical facet checks for 2 ≤ K ≤ 8, and conjectured the facet property for general K. Their all-zero strategy attains equality for every K. The cited fixed TrureTuring result proves the separate sharp local bound for every K ≥ 2, so these equality sets are supporting faces.",
+    "revision": "c17bc6c2711a4d1c120fc6c1fa50486a01ee00cb",
+    "sha256": "bf7e6028ddf98090b177a73231c265859d64e494fa3ec7976f5e176d380f0982"
+  },
+  "source_digest": "bf7e6028ddf98090b177a73231c265859d64e494fa3ec7976f5e176d380f0982",
+  "sources": {
+    "README.md": {
+      "sha256": "bf7e6028ddf98090b177a73231c265859d64e494fa3ec7976f5e176d380f0982"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Hull\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic\nimport Mathlib.LinearAlgebra.Dimension.Finite\n\nopen scoped BigOperators\n\nabbrev SliwaSeventhFacet.Settings := Fin 2 × Fin 2 × Fin 2\nabbrev SliwaSeventhFacet.Outcomes (K : ℕ) := Fin K × Fin K × Fin K\nabbrev SliwaSeventhFacet.Strategy (K : ℕ) := (Fin 2 → Fin K) × (Fin 2 → Fin K) × (Fin 2 → Fin K)\nabbrev SliwaSeventhFacet.Behavior (K : ℕ) := Settings → Outcomes K → ℝ\n\n/-- The probability table of a deterministic strategy. -/\ndef SliwaSeventhFacet.vertex {K : ℕ} (s : Strategy K) (m : Settings) (o : Outcomes K) : ℝ :=\n  if s.1 m.1 = o.1 ∧ s.2.1 m.2.1 = o.2.1 ∧ s.2.2 m.2.2 = o.2.2 then 1 else 0\n\ndef SliwaSeventhFacet.localPolytope (K : ℕ) : Set (Behavior K) :=\n  convexHull ℝ (Set.range (vertex (K := K)))\n\n/-- Equation (2) for a bracket with settings `m` and outcome expression `f`. -/\nnoncomputable def SliwaSeventhFacet.bracket {K : ℕ} (p : Behavior K) (m : Settings)\n    (f : ℤ → ℤ → ℤ → ℤ) : ℝ :=\n  ∑ o : Outcomes K, ((f (o.1 : ℤ) (o.2.1 : ℤ) (o.2.2 : ℤ) % (K : ℤ) : ℤ) : ℝ) * p m o\n\n/-- The left-hand side of (B1), with all party permutations included. Paper settings 1 and 2\nare indexed by 0 and 1. -/\nnoncomputable def SliwaSeventhFacet.bellValue {K : ℕ} (p : Behavior K) : ℝ :=\n  2 * bracket p (0, 0, 0) (fun a b c => a + b + c) +\n  2 * bracket p (0, 0, 0) (fun a b c => -a - b - c - 1) +\n  bracket p (0, 0, 0) (fun a b c => -a - b - c) +\n  3 * bracket p (1, 1, 1) (fun a b c => -a - b - c - 1) +\n  bracket p (1, 1, 1) (fun a b c => a + b + c - 1) +\n  bracket p (1, 1, 1) (fun a b c => a + b + c) +\n  bracket p (1, 0, 0) (fun a b c => -a + b + c) +\n  bracket p (0, 1, 0) (fun a b c => a - b + c) +\n  bracket p (0, 0, 1) (fun a b c => a + b - c) +\n  bracket p (0, 1, 1) (fun a b c => -a + b + c) +\n  bracket p (1, 0, 1) (fun a b c => a - b + c) +\n  bracket p (1, 1, 0) (fun a b c => a + b - c)\n\nnoncomputable def SliwaSeventhFacet.equalityFace (K : ℕ) : Set (Behavior K) :=\n  {p ∈ localPolytope K | bellValue p = 6 * ((K : ℝ) - 1)}\n\n/-- The facet clause of Grandjean et al., Appendix B, for the equality face of (B1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ K : ℕ, 2 ≤ K →\n    Module.finrank ℝ (vectorSpan ℝ (SliwaSeventhFacet.equalityFace K)) + 1 =\n      Module.finrank ℝ (vectorSpan ℝ (SliwaSeventhFacet.localPolytope K))\n",
+    "state": "preparing",
+    "target_digest": "921bb8f4c02cb14e417e056f24744d54910a046b70ae189ba88951d36a700360"
+  },
+  "target_id": "proposition"
+}
