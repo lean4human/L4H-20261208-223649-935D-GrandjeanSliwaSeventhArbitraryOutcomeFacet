@@ -48,15 +48,15 @@ theorem sparseCert_blocks (hF : ∀ c : ℕ, c<343 → checkInv c=true)
         have hsize : rowsData.size=342 := by decide +kernel
         rw [Array.getElem?_eq_none (by omega)]
         rfl
-      have hr₀ : Minor935Fast.numberLabel rowsData 0=0 := by decide +kernel
-      have he := sparse_correct fullInv hcol hInv hback 0 (by
+      have hz : Minor935Fast.numberLabel rowsData 341=0 := by decide +kernel
+      have he := sparse_correct fullInv hcol hInv hback 341 (by
         apply pairwise_of_test
-        exact (boolAnd (hS 0 (by decide))).1)
-      have hleft : fastSparse fullInv j=fastSparse fullInv 0 := by
-        simp only [fastSparse,chosenIndices,hr,hr₀]
+        exact (boolAnd (hS 341 (by decide))).1)
+      have hleft : fastSparse fullInv j=fastSparse fullInv 341 := by
+        simp only [fastSparse,chosenIndices,hr,hz]
       have hright : Minor935.inputRow 4 (by decide) 342 rowsData colsData j =
-          Minor935.inputRow 4 (by decide) 342 rowsData colsData 0 := by
-        rw [← Minor935Fast.baseRow_eq 4 (by decide), ← Minor935Fast.baseRow_eq 4 (by decide),hr,hr₀]
+          Minor935.inputRow 4 (by decide) 342 rowsData colsData 341 := by
+        rw [← Minor935Fast.baseRow_eq 4 (by decide), ← Minor935Fast.baseRow_eq 4 (by decide),hr,hz]
       exact hleft.trans (he.trans hright.symm)
   intro i hi
   have hh := (boolAnd (hS i hi)).2

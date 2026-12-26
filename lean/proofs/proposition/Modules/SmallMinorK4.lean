@@ -1,5 +1,5 @@
 import K4DistinctChecks
-import K4VerifiedBlock22Front
+import K4VerifiedBlock342
 import K4ColumnChecks
 
 open SliwaSeventhFacet Minor935K4
