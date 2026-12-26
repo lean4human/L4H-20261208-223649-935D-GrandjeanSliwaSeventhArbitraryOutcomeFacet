@@ -17,7 +17,7 @@ theorem inverse_all : Minor935.checkBlock checkInv 0 343=true :=
 theorem back_all : Minor935.checkBlock checkBack 0 342=true :=
   @join_checkBlock checkBack 0 256 86 (@join_checkBlock checkBack 0 128 128 back_0 back_128) back_256
 
-theorem saturation_all : Minor935.checkBlock rowCert 0 342=true :=
-  @join_checkBlock rowCert 0 256 86 (@join_checkBlock rowCert 0 128 128 saturation_0 saturation_128) saturation_256
+theorem saturation_all : Minor935.checkBlock fastSaturator 0 342=true :=
+  @join_checkBlock fastSaturator 0 256 86 (@join_checkBlock fastSaturator 0 128 128 saturation_0 saturation_128) saturation_256
 
 end Minor935K4

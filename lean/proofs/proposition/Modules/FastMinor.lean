@@ -1,20 +1,10 @@
 import SmallMinorBridge
+import Minor935Codes
 
 open scoped BigOperators
 open SliwaSeventhFacet
 
 namespace Minor935Fast
-
-def numberLabel (data : Array ℕ) (i : ℕ) : ℕ := (data[i]?).getD 0
-
-abbrev siteCode (K r a v : ℕ) : ℕ :=
-  if v = 0 then 1 else
-  if v < K then if r/K^a%K = v then 1 else 0 else
-  if r/K^(a+1)%K = v-K+1 then 1 else 0
-
-def bit (K r c : ℕ) : ℕ :=
-  let w := 2*K-1
-  siteCode K r 0 (c%w) * (siteCode K r 2 (c/w%w) * siteCode K r 4 (c/w^2%w))
 
 private theorem siteBit_code (K : ℕ) (hK : 2≤K) (r a v : ℕ) (hv : v<2*K-1) :
     Minor935.siteBit (Minor935.decodeSite K v)

@@ -1,13 +1,30 @@
 import SparseInput
-import PackedMinor
 import Mathlib.Data.Nat.Digits.Defs
 
 open SliwaSeventhFacet
 
-namespace Minor935Fast
+abbrev SliwaSeventhFacet.readDigit (b n i : ℕ) : ℕ := n/b^i%b
 
-def siteChoices (K r a : ℕ) : List ℕ :=
-  [0, r/K^a%K, (r/K^(a+1)%K)+(K-1)].filter (fun v => siteCode K r a v == 1)
+theorem SliwaSeventhFacet.pack_digits (b : ℕ) (hb : 0<b) (l : List ℕ)
+    (hl : ∀ x ∈ l, x<b) (j : ℕ) :
+    readDigit b (Nat.ofDigits b l) j=l.getD j 0 := by
+  induction l generalizing j with
+  | nil => simp [readDigit,Nat.ofDigits,List.getD]
+  | cons x l ih =>
+    have hx := hl x (by simp)
+    have htail (y : ℕ) (hy : y ∈ l) := hl y (List.mem_cons_of_mem _ hy)
+    cases j with
+    | zero =>
+      simp [readDigit,Nat.ofDigits,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt hx]
+    | succ j =>
+      have h := ih htail j
+      have hd : Nat.ofDigits b (x::l)/b=Nat.ofDigits b l := by
+        simp [Nat.ofDigits,Nat.add_mul_div_left _ _ hb,Nat.div_eq_of_lt hx]
+      change Nat.ofDigits b (x::l)/b^(j+1)%b=l.getD j 0
+      rw [pow_succ,mul_comm (b^j),← Nat.div_div_eq_div_mul,hd]
+      exact h
+
+namespace Minor935Fast
 
 theorem bit_site_zero_one (K r a v : ℕ) : siteCode K r a v=0 ∨ siteCode K r a v=1 := by
   unfold siteCode
@@ -28,12 +45,6 @@ theorem mem_siteChoices (K r a v : ℕ) (hK : 2≤K) :
     · split at h
       · right; right; omega
       · simp at h
-
-def allowedCodes (K r : ℕ) : List ℕ :=
-  let w := 2*K-1
-  (siteChoices K r 0).flatMap fun i =>
-    (siteChoices K r 2).flatMap fun j =>
-      (siteChoices K r 4).map fun k => i+w*j+w*w*k
 
 private theorem packed_digits_three (w i j k : ℕ)
     (hw : 0<w) (hi : i<w) (hj : j<w) (hk : k<w) :

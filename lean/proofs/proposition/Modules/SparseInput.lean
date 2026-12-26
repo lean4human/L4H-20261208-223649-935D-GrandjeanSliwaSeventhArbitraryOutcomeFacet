@@ -16,8 +16,6 @@ theorem baseRow_eq (K : ℕ) (hK : 2≤K) (n : ℕ) (r c : Array ℕ) (i : ℕ) 
   funext j
   exact Prod.ext rfl (bit_eq K hK _ _).symm
 
-def sparseRow (ix : List ℕ) : Minor935.Row := ix.map fun i => (i,1)
-
 theorem sparseRow_sound (n : ℕ) (plate : ℕ → ℕ) (ix : List ℕ)
     (hcode : ∀ j : Fin n, plate j.val = if j.val ∈ ix then 1 else 0)
     (hix : ix.Pairwise (· < ·)) (hrange : ∀ j ∈ ix, j<n) :

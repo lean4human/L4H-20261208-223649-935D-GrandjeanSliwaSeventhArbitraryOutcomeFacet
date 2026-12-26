@@ -1,22 +1,12 @@
 import K4DistinctIndices
+import K4CheckData
 
 open SliwaSeventhFacet
 
 namespace Minor935K4
+def cert (i : Nat) : Bool :=
+  Minor935.checkRow 13 (Minor935.inputRow 4 (by decide) 342 rowsData colsData) witnessData i
 
-def fullInv : Array ℕ := List.toArray [0, 9, 7, 5, 1, 2, 3, 4, 12, 22, 31, 32, 34, 35, 6, 14, 21, 37, 25, 24, 27, 8, 11, 29, 39, 17, 18, 16, 10, 19, 15, 13, 52, 54, 56, 20, 28, 26, 23, 60, 47, 58, 30, 38, 36, 33, 41, 44, 49, 40, 51, 59, 43, 45, 48, 50, 42, 53, 61, 46, 66, 166, 257, 63, 55, 65, 67, 160, 163, 254, 57, 62, 64, 68, 252, 261, 173, 70, 87, 165, 253, 80, 82, 327, 77, 156, 172, 259, 91, 332, 94, 71, 263, 249, 176, 336, 73, 318, 69, 81, 75, 72, 84, 88, 96, 76, 85, 269, 83, 97, 79, 185, 74, 288, 78, 95, 182, 90, 92, 86, 89, 272, 282, 93, 180, 189, 106, 99, 181, 109, 113, 273, 274, 121, 102, 114, 188, 266, 277, 278, 100, 177, 103, 191, 286, 283, 265, 98, 104, 108, 101, 116, 110, 120, 111, 198, 204, 115, 123, 124, 122, 105, 199, 209, 218, 117, 118, 125, 107, 202, 213, 219, 119, 112, 126, 195, 128, 133, 130, 205, 201, 203, 194, 144, 132, 138, 208, 212, 210, 193, 151, 150, 129, 216, 217, 214, 127, 135, 140, 146, 131, 134, 139, 142, 141, 148, 154, 153, 159, 192, 136, 145, 149, 155, 157, 174, 187, 143, 137, 147, 152, 184, 178, 169, 161, 164, 167, 183, 158, 206, 171, 168, 190, 175, 186, 211, 200, 170, 162, 196, 179, 197, 207, 215, 221, 220, 222, 223, 232, 224, 239, 233, 225, 226, 235, 279, 228, 264, 236, 227, 230, 229, 275, 231, 243, 260, 237, 284, 270, 238, 250, 244, 256, 234, 240, 241, 255, 276, 271, 242, 245, 258, 246, 247, 281, 268, 280, 248, 251, 262, 267, 285, 287, 290, 289, 293, 291, 294, 311, 304, 297, 292, 333, 295, 325, 313, 306, 299, 296, 322, 337, 328, 315, 308, 301, 298, 330, 341, 323, 317, 310, 303, 321, 302, 300, 305, 324, 326, 329, 320, 309, 307, 312, 331, 334, 335, 319, 316, 314, 338, 339, 340, 342]
-
-def checkInv (c : ℕ) : Bool :=
-  let j := columnInv fullInv c
-  j >= 342 || Minor935Fast.numberLabel colsData j == c
-
-def checkBack (j : ℕ) : Bool :=
-  let c := Minor935Fast.numberLabel colsData j
-  c < 343 && columnInv fullInv c == j
-
-def strictlyAscending : List ℕ → Bool
-  | [] => true
-  | j :: l => l.all (fun k => decide (j<k)) && strictlyAscending l
 
 private theorem pairwise_of_test (l : List ℕ) :
     strictlyAscending l = true → l.Pairwise (· < ·) := by
@@ -30,10 +20,6 @@ private theorem pairwise_of_test (l : List ℕ) :
 
 private theorem boolAnd {a b : Bool} (h : (a && b)=true) : a=true ∧ b=true := by
   cases a <;> cases b <;> simp_all
-
-def sparseCert (i : ℕ) : Bool :=
-  strictlyAscending (chosenIndices fullInv i) &&
-  Minor935.checkRow 13 (fastSparse fullInv) witnessData i
 
 theorem sparseCert_blocks (hF : ∀ c : ℕ, c<343 → checkInv c=true)
     (hB : ∀ j : ℕ, j<342 → checkBack j=true)
@@ -79,5 +65,23 @@ theorem sparseCert_blocks (hF : ∀ c : ℕ, c<343 → checkInv c=true)
     funext j; exact allRows j] at hh
   exact hh
 
+
+private theorem rowCodeSaturates_sound (code : ℕ) (hi : rowCodeSaturates code = true) :
+    let a := Minor935.decodeStrategy 4 (by decide) code
+    saturationStratum 4 (baseSum a) (otherSum a) (partySums a) := by
+  unfold rowCodeSaturates at hi
+  have h := of_decide_eq_true hi
+  unfold Minor935.decodeStrategy baseSum otherSum partySums
+  simp only [Fin.val_zero, Fin.val_one]
+  unfold saturationStratum inBox onAxis tripleTotal
+  norm_num only [Prod.mk.injEq, Nat.reduceAdd, Nat.reducePow, Nat.div_one, Nat.cast_ofNat]
+  simp only [and_assoc, or_assoc]
+  exact_mod_cast h
+
+theorem fastSaturator_sound (i : ℕ) (hi : fastSaturator i = true) :
+    Minor935.checkSaturator 4 (by decide) rowsData i = true := by
+  unfold Minor935.checkSaturator
+  exact @decide_eq_true _ (Minor935.saturatorDecidable _)
+    (rowCodeSaturates_sound (Minor935.label rowsData i) hi)
 
 end Minor935K4

@@ -1,4 +1,4 @@
-import K4DistinctChecks
+import K4CheckData
 
 namespace Minor935K4
 

@@ -1,6 +1,4 @@
-import SmallMinorBridge
-
-open SliwaSeventhFacet
+import Minor935Arithmetic
 
 namespace Minor935K4
 
@@ -406,11 +404,5 @@ private def part340 : Array Minor935.Step := List.toArray [
 
 def witnessData : Array Minor935.Step :=
   ((((part0 ++ part20) ++ (part40 ++ part60)) ++ ((part80 ++ part100) ++ (part120 ++ (part140 ++ part160)))) ++ (((part180 ++ part200) ++ (part220 ++ part240)) ++ ((part260 ++ part280) ++ (part300 ++ (part320 ++ part340)))))
-
-def cert (i : Nat) : Bool :=
-  Minor935.checkRow 13 (Minor935.inputRow 4 (by decide) 342 rowsData colsData) witnessData i
-
-def rowCert (i : Nat) : Bool :=
-  Minor935.checkSaturator 4 (by decide) rowsData i
 
 end Minor935K4

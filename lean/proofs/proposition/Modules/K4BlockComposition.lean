@@ -1,4 +1,4 @@
-import K4DistinctChecks
+import Minor935Arithmetic
 
 namespace Minor935K4
 
